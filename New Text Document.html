@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jungle Type - Professional Certification</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --jungle-bg: #f8fafc;
+            --jungle-accent: #65a30d;
+            --jungle-gold: #c5a028;
+            --text-dark: #1e293b;
+            --font-main: 'Montserrat', sans-serif;
+            --font-display: 'Cinzel Decorative', cursive;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--jungle-bg);
+            color: var(--text-dark);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-nav {
+            width: 100%;
+            background: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--jungle-accent);
+            margin-bottom: 2rem;
+        }
+
+        .top-nav h2 {
+            font-family: var(--font-display);
+            color: var(--jungle-accent);
+            font-size: 1.5rem;
+        }
+
+        .screen {
+            display: none;
+            width: 95%;
+            max-width: 1000px;
+            animation: fadeIn 0.5s ease;
+        }
+        .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+
+        .mode-btn {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 700;
+        }
+        .mode-btn.selected {
+            border-color: var(--jungle-accent);
+            background: #f0fdf4;
+            color: var(--jungle-accent);
+        }
+
+        .btn {
+            background: var(--jungle-accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0.5rem;
+        }
+        .btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .btn-secondary { background: #475569; }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .game-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: white;
+            border-radius: 1rem 1rem 0 0;
+            border: 4px solid #e2e8f0;
+            border-bottom: none;
+        }
+
+        #game-area, #sentence-area {
+            width: 100%;
+            height: 400px;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        #sentence-area {
+            display: none;
+            padding: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sentence-display {
+            font-size: 2rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            text-align: left;
+        }
+        .char-correct { color: var(--jungle-accent); }
+        .char-current { background: var(--jungle-gold); color: white; border-radius: 4px; padding: 0 4px; }
+
+        .word-item {
+            position: absolute;
+            background: var(--jungle-accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+        }
+
+        /* Certificate Styling Fixes */
+        #certificate-container {
+            background: white;
+            width: 900px;
+            height: 650px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        .cert-outer-frame {
+            border: 15px solid #1e293b;
+            height: 100%;
+            width: 100%;
+            padding: 5px;
+            position: relative;
+        }
+
+        .cert-inner-frame {
+            border: 3px solid var(--jungle-gold);
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 40px;
+            text-align: center;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(250,250,245,1) 100%);
+        }
+
+        .cert-title {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            color: #1e293b;
+            margin-bottom: 0.2rem;
+        }
+
+        .cert-subtitle {
+            font-size: 1rem;
+            color: var(--jungle-gold);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-award-text { font-size: 1.1rem; color: #64748b; margin-bottom: 0.5rem; }
+
+        .cert-recipient {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-style: italic;
+            color: var(--jungle-accent);
+            border-bottom: 2px solid #e2e8f0;
+            padding: 0 40px;
+            margin-bottom: 1rem;
+        }
+
+        .cert-message {
+            max-width: 700px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 1.2rem;
+        }
+
+        .cert-stats {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 1rem;
+        }
+        .stat-box { text-align: center; }
+        .stat-num { display: block; font-size: 1.8rem; font-weight: 800; color: #1e293b; }
+        .stat-lab { font-size: 0.7rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px; }
+
+        .cert-footer {
+            width: 100%;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 10px 10px 10px;
+        }
+
+        .footer-item { width: 220px; text-align: center; }
+
+        .sig-line {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 2.2rem;
+            border-bottom: 2px solid #1e293b;
+            margin-bottom: 5px;
+            padding-bottom: 2px;
+            color: #1e293b;
+            line-height: 1;
+        }
+        .date-line {
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-bottom: 2px solid #1e293b;
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+        }
+        .footer-label { font-size: 0.65rem; text-transform: uppercase; color: #64748b; font-weight: 700; }
+
+        .cert-seal {
+            width: 90px;
+            height: 90px;
+            background: var(--jungle-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 0.65rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(197, 160, 40, 0.4);
+            border: 4px double rgba(255,255,255,0.3);
+            transform: rotate(-5deg);
+        }
+
+        @media print {
+            body { background: white; padding: 0; margin: 0; display: block; }
+            .top-nav, .result-actions { display: none !important; }
+            .screen { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
+            #certificate-container { 
+                box-shadow: none !important; 
+                position: absolute;
+                top: 0; left: 0;
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <h2>Developed by Ilyas Zindani</h2>
+    </div>
+
+    <div id="welcome-screen" class="screen active">
+        <div class="card">
+            <h1 style="font-family: var(--font-display); color: var(--jungle-accent); margin-bottom: 1rem;">JUNGLE TYPE</h1>
+            <input type="text" id="player-name" placeholder="Enter Your Full Name" maxlength="25">
+            <p style="margin-bottom: 0.8rem; font-weight: 700; color: #475569;">SELECT ADVENTURE MODE</p>
+            <div class="mode-selector">
+                <div class="mode-btn selected" id="mode-speed" onclick="setMode('SPEED TEST')">
+                    SPEED TEST<br><small style="font-weight: 400;">One Sentence Challenge</small>
+                </div>
+                <div class="mode-btn" id="mode-adventure" onclick="setMode('ADVENTURE')">
+                    ADVENTURE<br><small style="font-weight: 400;">Survive Falling Words</small>
+                </div>
+            </div>
+            <button class="btn" onclick="startApp()">Start Adventure</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div id="mode-indicator" style="font-weight: 800; color: var(--jungle-accent);">MODE: SPEED TEST</div>
+            <div id="stat-indicator" style="font-weight: 800; color: #1e293b;">TIME: 60s | SCORE: 0</div>
+        </div>
+        <div id="game-area"></div>
+        <div id="sentence-area">
+            <div id="sentence-display" class="sentence-display"></div>
+        </div>
+        <div style="display: flex; gap: 1rem; width: 100%;">
+            <input type="text" id="game-input" placeholder="Start typing here..." style="margin-bottom: 0;" autocomplete="off">
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <div id="certificate-container">
+            <div class="cert-outer-frame">
+                <div class="cert-inner-frame">
+                    <h1 class="cert-title">Certificate</h1>
+                    <p class="cert-subtitle">Official Typing Accreditation</p>
+                    <p class="cert-award-text">This certificate is hereby awarded to</p>
+                    <div class="cert-recipient" id="display-name">Ilyas Zindani</div>
+                    <p class="cert-message">
+                        For demonstrating mastery in digital keyboard navigation and exceptional typing speed under the challenging conditions of the Jungle Type expedition.
+                    </p>
+                    <div class="cert-stats">
+                        <div class="stat-box"><span class="stat-num" id="cert-wpm">0</span><span class="stat-lab">Words Per Minute</span></div>
+                        <div class="stat-box"><span class="stat-num" id="cert-acc">98%</span><span class="stat-lab">Accuracy Rate</span></div>
+                        <div class="stat-box"><span class="stat-num" id="cert-score">0</span><span class="stat-lab">Adventure Score</span></div>
+                    </div>
+                    <div class="cert-footer">
+                        <div class="footer-item">
+                            <div class="date-line" id="cert-date">13/04/2026</div>
+                            <div class="footer-label">Issue Date</div>
+                        </div>
+                        <div class="cert-seal">AUTHENTIC<br>JUNGLE<br>TYPER</div>
+                        <div class="footer-item">
+                            <div class="sig-line">Ilyas Zindani</div>
+                            <div class="footer-label">Lead Developer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="result-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button class="btn" onclick="window.print()">Download (PDF)</button>
+            <button class="btn btn-secondary" onclick="location.reload()">Return to Menu</button>
+        </div>
+    </div>
+
+    <script>
+        const wordsList = ["jungle", "safari", "forest", "typing", "speed", "action", "mastery", "keyboard", "focus", "power", "wild", "nature", "python", "script", "design", "adventure", "level", "pro", "expert", "hunter"];
+        const SENTENCES = [
+            "The quick brown fox jumps over the lazy dog in the dense green forest.",
+            "Ilyas Zindani has designed this professional platform to test your keyboard speed.",
+            "Success in the jungle expedition requires swift fingers and a very calm mind.",
+            "Always keep your eyes on the screen and use all your fingers for maximum efficiency."
+        ];
+
+        let gameState = {
+            name: "",
+            score: 0,
+            active: false,
+            mode: "SPEED TEST",
+            fallingWords: [],
+            correctCount: 0,
+            timeLeft: 60,
+            currentSentence: "",
+            sentenceIdx: 0,
+            startTime: null,
+            intervals: []
+        };
+
+        function setMode(m) {
+            gameState.mode = m;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+            if(m === 'SPEED TEST') document.getElementById('mode-speed').classList.add('selected');
+            else document.getElementById('mode-adventure').classList.add('selected');
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function startApp() {
+            const name = document.getElementById('player-name').value.trim();
+            if (!name) return;
+            gameState.name = name;
+            document.getElementById('mode-indicator').innerText = `MODE: ${gameState.mode}`;
+            showScreen('game-screen');
+            initGame();
+        }
+
+        function clearAllIntervals() {
+            gameState.intervals.forEach(clearInterval);
+            gameState.intervals = [];
+        }
+
+        function initGame() {
+            clearAllIntervals();
+            gameState.active = true;
+            gameState.score = 0;
+            gameState.correctCount = 0;
+            gameState.timeLeft = 60;
+            gameState.startTime = Date.now();
+            
+            document.getElementById('game-input').value = "";
+            document.getElementById('game-input').focus();
+
+            if (gameState.mode === 'SPEED TEST') {
+                document.getElementById('game-area').style.display = 'none';
+                document.getElementById('sentence-area').style.display = 'flex';
+                gameState.currentSentence = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+                gameState.sentenceIdx = 0;
+                renderSentence();
+
+                const timer = setInterval(() => {
+                    if (!gameState.active) return;
+                    gameState.timeLeft--;
+                    updateUI();
+                    if(gameState.timeLeft <= 0) endGame();
+                }, 1000);
+                gameState.intervals.push(timer);
+            } else {
+                document.getElementById('game-area').style.display = 'block';
+                document.getElementById('sentence-area').style.display = 'none';
+                document.getElementById('game-area').innerHTML = '';
+                const spawner = setInterval(() => gameState.active && spawnWord(), 1500);
+                const moveLoop = setInterval(() => { if(gameState.active) { updateWords(); updateUI(); } }, 20);
+                gameState.intervals.push(spawner, moveLoop);
+            }
+        }
+
+        function renderSentence() {
+            const html = gameState.currentSentence.split('').map((char, i) => {
+                let cls = i < gameState.sentenceIdx ? "char-correct" : (i === gameState.sentenceIdx ? "char-current" : "");
+                return `<span class="${cls}">${char}</span>`;
+            }).join('');
+            document.getElementById('sentence-display').innerHTML = html;
+        }
+
+        function spawnWord() {
+            const word = wordsList[Math.floor(Math.random() * wordsList.length)];
+            const el = document.createElement('div');
+            el.className = 'word-item';
+            el.innerText = word;
+            el.style.left = (Math.random() * 70 + 10) + '%';
+            el.style.top = '-40px';
+            document.getElementById('game-area').appendChild(el);
+            gameState.fallingWords.push({ el, text: word, top: -40 });
+        }
+
+        function updateWords() {
+            gameState.fallingWords.forEach(w => {
+                w.top += 1.8;
+                w.el.style.top = w.top + 'px';
+                if (w.top > 380) endGame();
+            });
+        }
+
+        function updateUI() {
+            const label = gameState.mode === 'SPEED TEST' ? `TIME: ${gameState.timeLeft}s` : `STREAK: ${gameState.score/100}`;
+            document.getElementById('stat-indicator').innerText = `${label} | SCORE: ${gameState.score}`;
+        }
+
+        document.getElementById('game-input').addEventListener('input', (e) => {
+            if(!gameState.active || gameState.mode !== 'SPEED TEST') return;
+            const val = e.target.value;
+            const charTyped = val[val.length - 1];
+            if(!charTyped) return;
+
+            if(charTyped === gameState.currentSentence[gameState.sentenceIdx]) {
+                gameState.correctCount++;
+                gameState.sentenceIdx++;
+                gameState.score += 10;
+                renderSentence();
+                e.target.value = "";
+                if(gameState.sentenceIdx >= gameState.currentSentence.length) endGame();
+            }
+        });
+
+        document.getElementById('game-input').addEventListener('keydown', (e) => {
+            if(!gameState.active || gameState.mode !== 'ADVENTURE') return;
+            if(e.key === 'Enter' || e.key === ' ') {
+                const typed = e.target.value.toLowerCase().trim();
+                const idx = gameState.fallingWords.findIndex(w => w.text === typed);
+                if (idx !== -1) {
+                    const w = gameState.fallingWords[idx];
+                    gameState.score += 100;
+                    gameState.correctCount += w.text.length;
+                    w.el.remove();
+                    gameState.fallingWords.splice(idx, 1);
+                }
+                e.target.value = "";
+            }
+        });
+
+        function endGame() {
+            gameState.active = false;
+            clearAllIntervals();
+            const timeInMinutes = (Date.now() - gameState.startTime) / 60000;
+            const wpm = Math.round((gameState.correctCount / 5) / (timeInMinutes || 0.01));
+            
+            document.getElementById('display-name').innerText = gameState.name;
+            document.getElementById('cert-wpm').innerText = wpm || 0;
+            document.getElementById('cert-score').innerText = gameState.score;
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('en-GB');
+            showScreen('result-screen');
+        }
+    </script>
+</body>
+</html>
